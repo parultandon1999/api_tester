@@ -481,12 +481,12 @@ ResponseViewer::ResponseViewer(QWidget* parent, bool dark)
     m_btnCopy->setMenu(cm);
     srow->addWidget(m_btnCopy);
 
-    auto* btnSave = new QPushButton(QStringLiteral("Save"), statusFrame);
-    btnSave->setObjectName(QStringLiteral("flat"));
-    btnSave->setFixedHeight(26);
-    btnSave->setIcon(fluentIcon(QStringLiteral("save"), dark, 13));
-    connect(btnSave, &QPushButton::clicked, this, &ResponseViewer::saveToFile);
-    srow->addWidget(btnSave);
+    m_btnSave = new QPushButton(QStringLiteral("Save"), statusFrame);
+    m_btnSave->setObjectName(QStringLiteral("flat"));
+    m_btnSave->setFixedHeight(26);
+    m_btnSave->setIcon(fluentIcon(QStringLiteral("save"), dark, 13));
+    connect(m_btnSave, &QPushButton::clicked, this, &ResponseViewer::saveToFile);
+    srow->addWidget(m_btnSave);
 
     auto* btnFindToggle = new QPushButton(statusFrame);
     btnFindToggle->setObjectName(QStringLiteral("flat"));
@@ -728,6 +728,7 @@ void ResponseViewer::setDark(bool dark) {
     const QIcon chevIcon(QStringLiteral(":/icons/arrow_down_%1.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")));
     if (m_btnSnapshots) m_btnSnapshots->setIcon(chevIcon);
     if (m_btnCopy) m_btnCopy->setIcon(chevIcon);
+    if (m_btnSave) m_btnSave->setIcon(fluentIcon(QStringLiteral("save"), dark, 13));
     if (m_btnPin) m_btnPin->setIcon(fluentIcon(QStringLiteral("pin"), dark, 13));
     if (m_hasResponse) paintStatus(m_response);
     else showPlaceholder();

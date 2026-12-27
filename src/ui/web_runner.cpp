@@ -1504,9 +1504,11 @@ void WebRunnerWindow::buildUi() {
     });
     auto* cornerWrap = new QWidget(m_tabs);
     cornerWrap->setObjectName(QStringLiteral("tabCornerRight"));
-    cornerWrap->setFixedSize(38, 38);
+    cornerWrap->setAttribute(Qt::WA_StyledBackground, true);
     auto* cornerLay = new QHBoxLayout(cornerWrap);
-    cornerLay->setContentsMargins(4, 0, 4, 0);
+    // Match QTabBar::tab total height (36px + 2px top + 1px bottom = 39px) via sizeHint
+    // so Qt places Qt::TopRightCorner flush with the tab strip instead of shifted down.
+    cornerLay->setContentsMargins(6, 5, 6, 6);
     cornerLay->setSpacing(0);
     m_btnCornerPlus = new QToolButton(cornerWrap);
     m_btnCornerPlus->setObjectName(QStringLiteral("tabPlusBtn"));

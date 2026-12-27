@@ -126,6 +126,7 @@ private:
     QPushButton* m_btnPin = nullptr;
     QPushButton* m_btnSnapshots = nullptr;
     QToolButton* m_btnCopy = nullptr;
+    QPushButton* m_btnSave = nullptr;
     QPushButton* m_btnDiff = nullptr;
 
     QLineEdit* m_txtSearch = nullptr;

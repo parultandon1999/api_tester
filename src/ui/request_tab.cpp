@@ -68,27 +68,27 @@ RequestTab::RequestTab(core::RequestEngine* engine, QWidget* parent, bool dark, 
     // Split Save button: [ Save | v ]
     auto* saveBox = new QHBoxLayout();
     saveBox->setSpacing(0);
-    auto* btnSaveReq = new QPushButton(QStringLiteral("Save"), this);
-    btnSaveReq->setObjectName(QStringLiteral("flat"));
-    btnSaveReq->setIcon(fluentIcon(QStringLiteral("save"), dark, 13));
-    btnSaveReq->setFixedHeight(26);
-    btnSaveReq->setToolTip(QStringLiteral("Save request (Ctrl+S)"));
-    connect(btnSaveReq, &QPushButton::clicked, this, [this]() { emit saveRequested(this); });
-    saveBox->addWidget(btnSaveReq);
-    auto* btnSaveDrop = new QToolButton(this);
-    btnSaveDrop->setObjectName(QStringLiteral("flat"));
-    btnSaveDrop->setIcon(QIcon(QStringLiteral(":/icons/arrow_down_%1.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light"))));
-    btnSaveDrop->setIconSize(QSize(11, 11));
-    btnSaveDrop->setFixedSize(22, 26);
-    btnSaveDrop->setPopupMode(QToolButton::InstantPopup);
-    auto* sMenu = new QMenu(btnSaveDrop);
+    m_btnSaveReq = new QPushButton(QStringLiteral("Save"), this);
+    m_btnSaveReq->setObjectName(QStringLiteral("flat"));
+    m_btnSaveReq->setIcon(fluentIcon(QStringLiteral("save"), dark, 13));
+    m_btnSaveReq->setFixedHeight(26);
+    m_btnSaveReq->setToolTip(QStringLiteral("Save request (Ctrl+S)"));
+    connect(m_btnSaveReq, &QPushButton::clicked, this, [this]() { emit saveRequested(this); });
+    saveBox->addWidget(m_btnSaveReq);
+    m_btnSaveDrop = new QToolButton(this);
+    m_btnSaveDrop->setObjectName(QStringLiteral("flat"));
+    m_btnSaveDrop->setIcon(QIcon(QStringLiteral(":/icons/arrow_down_%1.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light"))));
+    m_btnSaveDrop->setIconSize(QSize(11, 11));
+    m_btnSaveDrop->setFixedSize(22, 26);
+    m_btnSaveDrop->setPopupMode(QToolButton::InstantPopup);
+    auto* sMenu = new QMenu(m_btnSaveDrop);
     sMenu->addAction(QStringLiteral("Save\tCtrl+S"), [this]() { emit saveRequested(this); });
     sMenu->addAction(QStringLiteral("Save As…"), [this]() { emit saveAsRequested(this); });
     sMenu->addSeparator();
     sMenu->addAction(QStringLiteral("Copy as cURL"), this, &RequestTab::copyAsCurl);
     sMenu->addAction(QStringLiteral("Generate code…\tCtrl+G"), this, &RequestTab::showCodegen);
-    btnSaveDrop->setMenu(sMenu);
-    saveBox->addWidget(btnSaveDrop);
+    m_btnSaveDrop->setMenu(sMenu);
+    saveBox->addWidget(m_btnSaveDrop);
     headBar->addLayout(saveBox);
     root->addLayout(headBar);
 
@@ -1768,7 +1768,9 @@ void RequestTab::setDark(bool dark) {
         m_cmbMethod->setStyleSheet(QStringLiteral("QComboBox { color: %1; font-weight: 700; padding-left: 10px; }")
                                        .arg(theme::methodColor(m_cmbMethod->currentText(), dark)));
     }
+    if (m_btnSaveReq) m_btnSaveReq->setIcon(fluentIcon(QStringLiteral("save"), dark, 13));
     const QIcon chev(QStringLiteral(":/icons/arrow_down_%1.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")));
+    if (m_btnSaveDrop) m_btnSaveDrop->setIcon(chev);
     for (auto* b : findChildren<QToolButton*>(QStringLiteral("snipMenuBtn"))) {
         b->setIcon(chev);
     }

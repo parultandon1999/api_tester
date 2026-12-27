@@ -21,6 +21,7 @@
 #include <QTabWidget>
 #include <QTcpServer>
 #include <QTimer>
+#include <QToolButton>
 #include <QWidget>
 
 namespace ui {
@@ -120,6 +121,8 @@ private:
     QLabel* m_lblBreadcrumb = nullptr;
     QLineEdit* m_txtReqName = nullptr;
     QLabel* m_lblReqTitle = nullptr;
+    QPushButton* m_btnSaveReq = nullptr;
+    QToolButton* m_btnSaveDrop = nullptr;
     QComboBox* m_cmbMethod = nullptr;
     VarLineEdit* m_txtUrl = nullptr;
     core::RequestData m_lastReq;
