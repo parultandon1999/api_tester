@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>arrow_down_dark.png</file>
+        <file>arrow_down_light.png</file>
+        <file>arrow_up_dark.png</file>
+        <file>arrow_up_light.png</file>
+        <file>app_light.png</file>
+        <file>app_dark.png</file>
+    </qresource>
+</RCC>

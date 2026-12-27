@@ -1,0 +1,17 @@
+API Tester 4.0 is installed and ready!
+========================================
+
+Quick shortcuts:
+  • New Request        Ctrl+N
+  • Global Search      Ctrl+K
+  • Command Palette    Ctrl+P
+  • Web Runner         F9  (or Ctrl+Shift+A inside Web Runner to send URL to API Tester)
+  • Cookies Manager    Ctrl+Shift+K
+  • Live Wire Console  Bottom status bar → Console
+
+Local data location:
+  %USERPROFILE%\.api_tester\
+  (Contains your collections, environments, globals, cookies, settings, and workspaces.)
+
+Headless CLI example:
+  APITester.exe --run collection.json --env env.json --data users.csv --format junit --out report.xml

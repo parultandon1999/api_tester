@@ -1,0 +1,44 @@
+API Tester — End User License Agreement (EULA)
+Version 4.0
+
+IMPORTANT: PLEASE READ THIS LICENSE AGREEMENT CAREFULLY BEFORE INSTALLING
+OR USING API TESTER.
+
+By clicking "I accept the agreement" and installing or using API Tester
+("the Software"), you agree to the following terms:
+
+1. GRANT OF LICENSE
+You are granted a non-exclusive, non-transferable license to install and use
+API Tester on compatible 64-bit Windows computers for personal, educational,
+or commercial API development and testing.
+
+2. LOCAL DATA & PRIVACY
+API Tester stores your collections, environments, globals, cookies, settings,
+and Web Runner browser profile locally on your computer under:
+    %USERPROFILE%\.api_tester\
+The Software does not transmit your workspace data to external servers except
+to the API endpoints and URLs that you explicitly send requests to or open.
+
+3. THIRD-PARTY COMPONENTS
+API Tester bundles open-source libraries including Qt 6 (LGPLv3), libcurl,
+OpenSSL, nghttp2, nghttp3, ngtcp2, nlohmann/json, yaml-cpp, and the
+Microsoft Edge WebView2 Loader. Each component remains governed by its
+respective license. If missing, the optional Microsoft Edge WebView2 Runtime
+is downloaded directly from Microsoft and is subject to Microsoft's license
+terms.
+
+4. RESTRICTIONS
+You may not misrepresent the origin of the Software or use it in violation
+of applicable laws. You are solely responsible for ensuring you have
+authorization to test any remote API or web service you target.
+
+5. DISCLAIMER OF WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE
+LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF
+THE SOFTWARE.
+
+6. TERMINATION
+This license remains effective until terminated. You may terminate it at any
+time by uninstalling the Software and deleting any copies from your device.

@@ -1,0 +1,33 @@
+# Build outputs and portable binary staging
+build/
+dist/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+*.ninja
+*.ninja_deps
+*.ninja_log
+
+# Compiled intermediates
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.a
+
+# Downloaded temporary prerequisite cache
+installer/prereq/
+
+# Local backup / IDE / OS files
+*.bak
+*.corrupt
+*.user
+*.log
+.vscode/
+.vs/
+Thumbs.db
+.DS_Store

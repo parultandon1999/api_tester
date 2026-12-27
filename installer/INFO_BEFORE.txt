@@ -1,0 +1,23 @@
+API Tester 4.0 — Native C++ / Qt 6 Desktop Edition
+====================================================
+
+Thank you for installing API Tester!
+
+Highlights in this release:
+  • Native C++20 / Qt 6 performance — instant startup, zero Python required
+  • REST, GraphQL (with schema introspection), SSE streaming, WebSocket & Socket.IO
+  • Auth suite: Bearer, Basic, Digest, API Key, NTLM, AWS SigV4, OAuth 2.0 + PKCE
+  • Auth & script inheritance across Collections and Folders
+  • Client Certificates (mTLS .pem / .crt / .key / .pfx) & custom CA bundles
+  • Postman-style request tabs, live {{variable}} highlighting, console wire log
+  • Data-driven Collection Runner (CSV / JSON) & JSON Schema validation
+  • Local Mock Server, Response Visualizer (pm.visualizer.set), HTML/MD docs export
+  • Multiple local Workspaces with plain-folder Git sync & auto-reload
+  • Built-in Web Runner (Microsoft Edge WebView2) with DevTools, console filter,
+    security badge, pin tabs, force-dark preview CSS & Send-to-API-Tester bridge
+  • Headless CI/CD CLI: APITester.exe --run collection.json --data rows.csv
+
+Note on Web Runner:
+  API Tester runs fully standalone without GCC, Qt, or Visual C++ Redistributable.
+  Only the optional built-in Web Runner requires Microsoft Edge WebView2 Runtime
+  (preinstalled on Windows 11 and most updated Windows 10 PCs).
