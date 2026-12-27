@@ -59,21 +59,14 @@ To print exact assertion totals:
 - OpenAPI validation and bi-directional Collection-to-OpenAPI YAML round-trip
 - `MockServer`, `RequestEngine` cookie storage, `CollectionRunner` CSV data-driven runs, `globalsUpdated`, report formats, and `resolveInheritedContext`
 
-## Updating `dist/` and Verifying DLL Closure
+## Verifying Standalone CLI Execution
 
-Copy fresh binaries into `dist/`:
-
-```powershell
-Copy-Item build\APITester.exe dist\APITester.exe -Force
-Copy-Item build\APITesterCLI.exe dist\APITesterCLI.exe -Force
-```
-
-Verify standalone execution without MSYS2 on `PATH`:
+After installing or staging the runtime DLLs alongside the built executables, verify standalone execution without MSYS2 on `PATH`:
 
 ```powershell
 $env:PATH = "C:\Windows\System32;C:\Windows"
-.\dist\APITesterCLI.exe --version
-.\dist\APITesterCLI.exe --help
+APITesterCLI.exe --version
+APITesterCLI.exe --help
 ```
 
 ### Trimmed Installer Payload Note
@@ -99,7 +92,7 @@ Installer assets live in `installer/assets/` (`wizard_sidebar.bmp`, `wizard_head
 Release binaries are currently unsigned because no CA-issued code-signing certificate or `signtool.exe` is installed on the build machine.
 
 Options:
-- **Paid OV/EV Certificate (standalone `.exe` installer):** Run `installer/sign.ps1` once you have a trusted `.pfx` certificate and `signtool.exe` (signs `dist\APITester.exe`, rebuilds `APITester.iss`, and signs `API-Tester-Setup-4.0.exe` with SHA-256 + DigiCert timestamping).
+- **Paid OV/EV Certificate (standalone `.exe` installer):** Run `installer/sign.ps1` once you have a trusted `.pfx` certificate and `signtool.exe` (signs the built executable, rebuilds `APITester.iss`, and signs `API-Tester-Setup-4.0.exe` with SHA-256 + DigiCert timestamping).
 - **Free for Closed-Source / Indie Apps:** Register a free individual developer account on the **Microsoft Store**, package the app as **MSIX**, and let Microsoft sign it automatically upon certification.
 - **Free for Open-Source Projects:** Apply to **SignPath Foundation** for HSM-backed CI signing.
 - **Self-Signed Certificates:** Useful only for internal testing; external Windows PCs still show SmartScreen warnings unless users manually trust your root certificate.

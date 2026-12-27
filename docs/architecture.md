@@ -40,8 +40,7 @@ cpp/
     resources/           icons.qrc, multi-res app.ico, app.rc
   tests/
     test_main.cpp        Standalone unit and integration test suite
-  dist/                  Self-contained portable Windows bundle
-  installer/             Inno Setup script, assets, license, and sign.ps1
+  installer/             Inno Setup script, assets, license, installer binary, and sign.ps1
 ```
 
 ## Core Modules (`src/core/`)

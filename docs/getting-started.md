@@ -8,9 +8,7 @@ This guide covers installing API Tester, launching it for the first time, organi
 - **No developer tools required:** Neither GCC, Ninja, Qt, Python, nor the Visual C++ Redistributable needs to be installed on end-user machines.
 - **Microsoft Edge WebView2 Runtime:** Pre-installed on Windows 11 and most updated Windows 10 PCs. Used by the **Web Runner** and the **Sandboxed Chromium Response Preview**. If missing, the HTTP/WS/MQTT/gRPC client continues to work normally and the preview falls back to `QTextBrowser`. The installer checks the registry and downloads Microsoft's Evergreen Bootstrapper only when missing.
 
-## Installation Options
-
-### Windows Installer (Recommended)
+## Installation
 
 Run `installer/API-Tester-Setup-4.0.exe`.
 
@@ -22,14 +20,6 @@ The setup wizard provides:
 - Optional addition of the install directory to the system `PATH` so `APITesterCLI.exe` can be called from any terminal.
 - Both `APITester.exe` (GUI) and `APITesterCLI.exe` (console CLI) installed side by side.
 - Uninstaller prompt before removing user data in `%USERPROFILE%\.api_tester\` (defaults to No to prevent accidental data loss).
-
-### Portable Distribution
-
-1. Copy or zip the entire `dist/` directory.
-2. Extract it anywhere on the target Windows PC.
-3. Run `APITester.exe` (or call `APITesterCLI.exe` from CMD/PowerShell).
-
-Do not copy `APITester.exe` alone; it requires the Qt, libcurl, OpenSSL, nghttp2/3/tcp2, and `WebView2Loader.dll` files plus plugin folders (`platforms/`, `tls/`, `imageformats/`, `iconengines/`, `styles/`, `networkinformation/`, `generic/`) inside `dist/`.
 
 ## First Launch Overview
 

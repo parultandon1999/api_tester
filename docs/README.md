@@ -4,7 +4,7 @@ Complete reference documentation for **API Tester 4.0 (C++20 / Qt 6)**.
 
 ## Index
 
-1. [Getting Started](getting-started.md) — Installer vs portable deployment, prerequisites, first launch, workspaces, and data directory structure.
+1. [Getting Started](getting-started.md) — Installation, prerequisites, first launch, workspaces, and data directory structure.
 2. [Architecture](architecture.md) — Module layout (`core/`, `ui/`, `cli/`, `tests/`), component diagram, threading model, atomic storage, and native Windows UI integration.
 3. [HTTP Client and Authentication](http-and-auth.md) — HTTP/1.1/2/3 engine, request body modes, multipart uploads, GraphQL, SSE streaming, mTLS, cookies, all auth modes (including OAuth 1.0 and OAuth 2.0 PKCE), and JWT Builder/Decoder/Verifier.
 4. [Scripting, Variables, and Secret Vault](scripting-and-variables.md) — Variable scopes and resolution order, dynamic variables, inline autocomplete, Windows DPAPI Secret Vault, and complete `pm.*` JavaScript API reference.

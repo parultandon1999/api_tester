@@ -1,6 +1,6 @@
 # API Tester (C++20 / Qt 6)
 
-API Tester is a native Windows desktop API client built with **C++20**, **Qt 6.12.1**, **libcurl**, **QJSEngine**, **Qt WebSockets**, **yaml-cpp**, and **Microsoft Edge WebView2**. It provides a self-contained portable package and a full Windows installer with no GCC, Ninja, Qt, Python, or Visual C++ Redistributable required on target machines.
+API Tester is a native Windows desktop API client built with **C++20**, **Qt 6.12.1**, **libcurl**, **QJSEngine**, **Qt WebSockets**, **yaml-cpp**, and **Microsoft Edge WebView2**. It ships with a self-contained Windows installer with no GCC, Ninja, Qt, Python, or Visual C++ Redistributable required on target machines.
 
 ## Highlights
 
@@ -16,22 +16,14 @@ API Tester is a native Windows desktop API client built with **C++20**, **Qt 6.1
 
 ## Quick Start
 
-### Option A: Windows Installer
+### Windows Installer
 
 Run `installer/API-Tester-Setup-4.0.exe` (32.52 MB). It installs both `APITester.exe` and `APITesterCLI.exe`, creates Start Menu and optional Desktop shortcuts, optionally adds the install folder to system `PATH`, and downloads Microsoft Edge WebView2 Runtime if it is missing on the target PC.
-
-### Option B: Portable Folder
-
-Copy the entire `dist/` directory to any Windows 10/11 PC and run:
-
-```powershell
-.\dist\APITester.exe
-```
 
 ### Headless CLI Usage
 
 ```powershell
-.\dist\APITesterCLI.exe --run collection.json --env prod.json --data rows.csv --format junit --out report.xml
+APITesterCLI.exe --run collection.json --env prod.json --data rows.csv --format junit --out report.xml
 ```
 
 See [docs/cli-and-ci.md](docs/cli-and-ci.md) for all flags, exit codes, and CI examples.
@@ -71,7 +63,7 @@ Full documentation lives in the [docs/](docs/README.md) directory:
 | [docs/web-runner.md](docs/web-runner.md) | Edge WebView2 Web Runner, responsive layout, DevTools, console, and live reload |
 | [docs/cli-and-ci.md](docs/cli-and-ci.md) | `APITesterCLI.exe` flags, output formats, exit codes, and CI integration |
 | [docs/settings-and-shortcuts.md](docs/settings-and-shortcuts.md) | All `settings.json` keys and complete keyboard shortcut reference |
-| [docs/building-testing-and-packaging.md](docs/building-testing-and-packaging.md) | Build setup, CTest suite, `dist/` DLL audit, Inno Setup installer, and code signing |
+| [docs/building-testing-and-packaging.md](docs/building-testing-and-packaging.md) | Build setup, CTest suite, DLL audit, Inno Setup installer, and code signing |
 
 ## License
 
